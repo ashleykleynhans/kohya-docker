@@ -140,11 +140,6 @@ jobs:
 
           # Build images one at a time to avoid resource exhaustion
 
-          echo "Building cu124-py311..."
-          docker buildx bake -f docker-bake.hcl -f docker-bake.override.hcl --push cu124-py311
-          docker buildx prune -af
-          df -h
-
           echo "Building cu128-py311..."
           docker buildx bake -f docker-bake.hcl -f docker-bake.override.hcl --push cu128-py311
           docker buildx prune -af
@@ -162,7 +157,7 @@ jobs:
           # Wait for registry to update
           sleep 10
 
-          VARIANTS=("cu124-py311" "cu128-py311")
+          VARIANTS=("cu128-py311")
           for VARIANT in "${VARIANTS[@]}"; do
             IMAGE="${REGISTRY}/${REGISTRY_USER}/${APP}:${VARIANT}-${RELEASE}"
             echo "Verifying image: $IMAGE"
@@ -180,7 +175,6 @@ jobs:
 
           # Create array of images
           IMAGES=(
-            "${REGISTRY}/${REGISTRY_USER}/${APP}:cu124-py311-${RELEASE}"
             "${REGISTRY}/${REGISTRY_USER}/${APP}:cu128-py311-${RELEASE}"
           )
 

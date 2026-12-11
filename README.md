@@ -10,27 +10,32 @@
 ## Installs
 
 * Ubuntu 22.04 LTS
-* CUDA 12.4 / 12.8 (12.4 is the default)
-* Python 3.11.12
-* Torch 2.6.0 / 2.7.0 (2.6.0 is the default)
-* xformers 0.0.29.post3 / 0.0.30 (0.0.29.post3 is the default)
+* CUDA 12.8
+* Python 3.11
+* Torch 2.11.0
+* xformers 0.0.35
 * [Jupyter Lab](https://github.com/jupyterlab/jupyterlab)
 * [code-server](https://github.com/coder/code-server)
-* [Kohya_ss](https://github.com/bmaltais/kohya_ss) v26.0.0
+* [Kohya_ss](https://github.com/bmaltais/kohya_ss) v27.0.0
 * [runpodctl](https://github.com/runpod/runpodctl)
 * [OhMyRunPod](https://github.com/kodxana/OhMyRunPod)
 * [RunPod File Uploader](https://github.com/kodxana/RunPod-FilleUploader)
 * [rclone](https://rclone.org/)
 * [Application Manager](https://github.com/ashleykleynhans/app-manager) 2.0.0
 
+> [!IMPORTANT]
+> Kohya_ss v27 requires an NVIDIA driver of R570 or newer and dropped support
+> for Volta, Pascal and Intel Macs. The CUDA 12.4 image variant has therefore
+> been removed. TensorFlow is no longer installed: WD14 tagging uses ONNX by
+> default, and the legacy Keras path needs a manual TensorFlow install in `/venv`.
+
 ## Available on Runpod
 
 This image is designed to work on [Runpod](https://runpod.io?ref=2xxro4sy).
 
-| Runpod Template Version                                                                 | Runpod Template Description                        |
-|-----------------------------------------------------------------------------------------|----------------------------------------------------|
-| [CUDA 12.4 template](https://runpod.io/console/deploy?template=uajca40f1z&ref=2xxro4sy) | Template with CUDA 12.4 for non-RTX 5090 GPU types |
-| [CUDA 12.8 template](https://runpod.io/console/deploy?template=8y5a02q55r&ref=2xxro4sy) | Template with CUDA 12.8 for RTX 5090 GPU type      |
+| Runpod Template Version                                                                 | Runpod Template Description                         |
+|-----------------------------------------------------------------------------------------|-----------------------------------------------------|
+| [CUDA 12.8 template](https://runpod.io/console/deploy?template=8y5a02q55r&ref=2xxro4sy) | Template with CUDA 12.8 for all supported GPU types |
 
 
 ## Building the Docker image
@@ -51,11 +56,8 @@ wget https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/resolve/mai
 # Log in to Docker Hub
 docker login
 
-# Build the default image (CUDA 12.4), tag the image, and push the image to Docker Hub
+# Build the default image (CUDA 12.8), tag the image, and push the image to Docker Hub
 docker buildx bake -f docker-bake.hcl --push
-
-# OR build a different image (eg. CUDA 12.8), tag the image, and push the image to Docker Hub
-docker buildx bake -f docker-bake.hcl cu128-py311 --push
 
 # OR build ALL images, tag the images, and push the images to Docker Hub
 docker buildx bake -f docker-bake.hcl all --push
