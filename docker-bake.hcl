@@ -11,11 +11,7 @@ variable "APP" {
 }
 
 variable "RELEASE" {
-    default = "26.0.0"
-}
-
-variable "CU_VERSION" {
-    default = "124"
+    default = "27.0.0"
 }
 
 variable "BASE_IMAGE_REPOSITORY" {
@@ -23,7 +19,7 @@ variable "BASE_IMAGE_REPOSITORY" {
 }
 
 variable "BASE_IMAGE_VERSION" {
-    default = "2.4.19"
+    default = "2.6.3"
 }
 
 variable "APP_MANAGER_VERSION" {
@@ -31,39 +27,23 @@ variable "APP_MANAGER_VERSION" {
 }
 
 group "default" {
-    targets = ["cu124-py311"]
+    targets = ["cu128-py311"]
 }
 
 group "all" {
     targets = [
-        "cu124-py311",
         "cu128-py311",
     ]
 }
 
-target "cu124-py311" {
-    dockerfile = "Dockerfile"
-    tags = ["${REGISTRY}/${REGISTRY_USER}/${APP}:cu124-py311-${RELEASE}"]
-    args = {
-        RELEASE             = "${RELEASE}"
-        BASE_IMAGE          = "${BASE_IMAGE_REPOSITORY}:${BASE_IMAGE_VERSION}-python3.11-cuda12.4.1-torch2.6.0"
-        INDEX_URL           = "https://download.pytorch.org/whl/cu124"
-        TORCH_VERSION       = "2.6.0+cu124"
-        XFORMERS_VERSION    = "0.0.29.post3"
-        KOHYA_VERSION       = "v${RELEASE}"
-        APP_MANAGER_VERSION = "${APP_MANAGER_VERSION}"
-    }
-}
-
+# Kohya_ss v27 requires PyTorch 2.11 (CUDA 12.8), Python 3.11 and driver R570+,
+# so the CUDA 12.4 variant has been dropped.
 target "cu128-py311" {
     dockerfile = "Dockerfile"
     tags = ["${REGISTRY}/${REGISTRY_USER}/${APP}:cu128-py311-${RELEASE}"]
     args = {
         RELEASE             = "${RELEASE}"
-        BASE_IMAGE          = "${BASE_IMAGE_REPOSITORY}:${BASE_IMAGE_VERSION}-python3.11-cuda12.8.1-torch2.7.0"
-        INDEX_URL           = "https://download.pytorch.org/whl/cu128"
-        TORCH_VERSION       = "2.7.0+cu128"
-        XFORMERS_VERSION    = "0.0.30"
+        BASE_IMAGE          = "${BASE_IMAGE_REPOSITORY}:${BASE_IMAGE_VERSION}-python3.11-cuda12.8.1-torch2.11.0"
         KOHYA_VERSION       = "v${RELEASE}"
         APP_MANAGER_VERSION = "${APP_MANAGER_VERSION}"
     }
