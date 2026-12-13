@@ -16,7 +16,7 @@
 * xformers 0.0.35
 * [Jupyter Lab](https://github.com/jupyterlab/jupyterlab)
 * [code-server](https://github.com/coder/code-server)
-* [Kohya_ss](https://github.com/bmaltais/kohya_ss) v27.0.0
+* [Kohya_ss](https://github.com/bmaltais/kohya_ss) v28.0.0
 * [runpodctl](https://github.com/runpod/runpodctl)
 * [OhMyRunPod](https://github.com/kodxana/OhMyRunPod)
 * [RunPod File Uploader](https://github.com/kodxana/RunPod-FilleUploader)
@@ -24,10 +24,17 @@
 * [Application Manager](https://github.com/ashleykleynhans/app-manager) 2.0.0
 
 > [!IMPORTANT]
-> Kohya_ss v27 requires an NVIDIA driver of R570 or newer and dropped support
-> for Volta, Pascal and Intel Macs. The CUDA 12.4 image variant has therefore
-> been removed. TensorFlow is no longer installed: WD14 tagging uses ONNX by
-> default, and the legacy Keras path needs a manual TensorFlow install in `/venv`.
+> Kohya_ss v27 and later require an NVIDIA driver of R570 or newer and dropped
+> support for Volta, Pascal and Intel Macs. The CUDA 12.4 image variant has
+> therefore been removed. TensorFlow is no longer installed: WD14 tagging uses
+> ONNX by default, and the legacy Keras path needs a manual TensorFlow install
+> in `/venv`.
+
+> [!NOTE]
+> Kohya_ss v28 opens the new GUI by default. Launch `./gui.sh --classic` if you
+> prefer the previous interface. The new GUI saves `.toml` configs, while
+> existing `.json` configs still open. Its Start Tensorboard button stays on
+> `127.0.0.1`; use the TensorBoard already running on port 6066 instead.
 
 ## Available on Runpod
 

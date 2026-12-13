@@ -11,7 +11,7 @@ variable "APP" {
 }
 
 variable "RELEASE" {
-    default = "27.0.0"
+    default = "28.0.0"
 }
 
 variable "BASE_IMAGE_REPOSITORY" {

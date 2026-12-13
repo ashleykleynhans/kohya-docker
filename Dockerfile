@@ -74,6 +74,11 @@ ENV TEMPLATE_VERSION=${RELEASE}
 # Use the Kohya_ss environment by default
 ENV PATH="/venv/bin:${PATH}"
 
+# Kohya_ss v27.1.0 and later bind the GUI's TensorBoard to the --listen address.
+# Keep that one on localhost; the image's own TensorBoard on port 6066 is the one
+# exposed through the Runpod proxy.
+ENV TENSORBOARD_HOST=127.0.0.1
+
 # Copy the scripts
 COPY --chmod=755 scripts/* ./
 
