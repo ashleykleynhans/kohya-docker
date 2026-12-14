@@ -16,7 +16,7 @@
 * xformers 0.0.35
 * [Jupyter Lab](https://github.com/jupyterlab/jupyterlab)
 * [code-server](https://github.com/coder/code-server)
-* [Kohya_ss](https://github.com/bmaltais/kohya_ss) v28.0.0
+* [Kohya_ss](https://github.com/bmaltais/kohya_ss) v28.1.0
 * [runpodctl](https://github.com/runpod/runpodctl)
 * [OhMyRunPod](https://github.com/kodxana/OhMyRunPod)
 * [RunPod File Uploader](https://github.com/kodxana/RunPod-FilleUploader)
@@ -34,7 +34,9 @@
 > Kohya_ss v28 opens the new GUI by default. Launch `./gui.sh --classic` if you
 > prefer the previous interface. The new GUI saves `.toml` configs, while
 > existing `.json` configs still open. Its Start Tensorboard button stays on
-> `127.0.0.1`; use the TensorBoard already running on port 6066 instead.
+> `127.0.0.1`; the image creates a default `config.toml` with
+> `logging_dir = "/workspace/logs"` so the button and the TensorBoard on port
+> 6066 both find your training logs.
 
 ## Available on Runpod
 
