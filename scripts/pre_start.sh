@@ -133,6 +133,18 @@ else
     echo "SYNC: Existing version is newer than the template version, not syncing!"
 fi
 
+# Kohya_ss reads ./config.toml for its GUI defaults. Without one the Logging
+# directory is empty, so TensorBoard refuses to start from the GUI and training
+# logs miss the TensorBoard that start_tensorboard.sh runs on port 6066. Create
+# it once, and never overwrite a config the user already has.
+KOHYA_CONFIG="/workspace/${APP}/config.toml"
+if [[ -d "/workspace/${APP}" && ! -f "${KOHYA_CONFIG}" ]]; then
+    cat << EOF > "${KOHYA_CONFIG}"
+[folders]
+logging_dir = "/workspace/logs"
+EOF
+fi
+
 # Start application manager
 cd /app-manager
 npm start > /workspace/logs/app-manager.log 2>&1 &
