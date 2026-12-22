@@ -1,5 +1,5 @@
 # Stage 1: Base Image
-ARG BASE_IMAGE=ashleykza/runpod-base:2.6.3-python3.11-cuda12.8.1-torch2.11.0
+ARG BASE_IMAGE=ashleykza/runpod-base:2.7.2-python3.11-cuda12.8.1-torch2.11.0
 FROM ${BASE_IMAGE} AS base
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
