@@ -16,12 +16,12 @@
 * xformers 0.0.35
 * [Jupyter Lab](https://github.com/jupyterlab/jupyterlab)
 * [code-server](https://github.com/coder/code-server)
-* [Kohya_ss](https://github.com/bmaltais/kohya_ss) v28.1.0
+* [Kohya_ss](https://github.com/bmaltais/kohya_ss) v28.2.0
 * [runpodctl](https://github.com/runpod/runpodctl)
 * [OhMyRunPod](https://github.com/kodxana/OhMyRunPod)
 * [RunPod File Uploader](https://github.com/kodxana/RunPod-FilleUploader)
 * [rclone](https://rclone.org/)
-* [Application Manager](https://github.com/ashleykleynhans/app-manager) 2.0.0
+* [Application Manager](https://github.com/ashleykleynhans/app-manager) 2.0.3
 
 > [!IMPORTANT]
 > Kohya_ss v27 and later require an NVIDIA driver of R570 or newer and dropped

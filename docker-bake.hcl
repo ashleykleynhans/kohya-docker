@@ -11,7 +11,7 @@ variable "APP" {
 }
 
 variable "RELEASE" {
-    default = "28.1.0"
+    default = "28.2.0"
 }
 
 variable "BASE_IMAGE_REPOSITORY" {
@@ -19,11 +19,11 @@ variable "BASE_IMAGE_REPOSITORY" {
 }
 
 variable "BASE_IMAGE_VERSION" {
-    default = "2.6.3"
+    default = "2.7.2"
 }
 
 variable "APP_MANAGER_VERSION" {
-    default = "2.0.0"
+    default = "2.0.3"
 }
 
 group "default" {
